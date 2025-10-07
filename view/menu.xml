@@ -1,0 +1,12 @@
+<odoo>
+	<data>
+		<menuitem id="hotel_mgmt_top_menu" name="Addon Name" sequence="20" web_icon="hotel_mgmt,static/description/icon.png" />
+		<menuitem id="hotel_mgmt_menu_1" name="Front Office" sequence="1" parent="hotel_mgmt_top_menu" />
+		<menuitem id="hotel_mgmt_menu_2" name="Back Office" sequence="2" parent="hotel_mgmt_top_menu" />
+		<menuitem id="hotel_mgmt_menu_3" name="Inventory Management" sequence="3" parent="hotel_mgmt_top_menu" />
+		<menuitem id="hotel_mgmt_menu_4" name="AccounBng &amp; Finance" sequence="4" parent="hotel_mgmt_top_menu" />
+		<menuitem id="hotel_mgmt_menu_5" name="ReporBng &amp; Analysis" sequence="5" parent="hotel_mgmt_top_menu" />
+		<menuitem id="hotel_mgmt_sub_menu" name="Operations" sequence="40" parent="hotel_mgmt_top_menu" />
+		<menuitem id="hotel_mgmt_config_menu" name="Configurations" sequence="1000" parent="hotel_mgmt_top_menu" />
+	</data>
+</odoo>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_smk_booking_tree" model="ir.ui.view">
+            <field name="name">smk.booking_tree</field>
+            <field name="model">smk.booking</field>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <list string="Booking">
+                    <field name="name"/>
+                    <field name="date_check_in"/>
+                    <field name="date_check_out"/>
+                    <field name="is_booking"/>
+                    <field name="deposit"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_smk_booking_form" model="ir.ui.view">
+            <field name="name">smk.booking_form</field>
+            <field name="model">smk.booking</field>
+            <field name="type">form</field>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <form string="Booking">
+                    <header>
+                        <button string="Check In" type="object" name="action_check_in"/>
+                        <button string="Check Out" type="object" name="action_check_out"/>
+                        <button string="Confirm" type="object" name="action_confirm"/>
+                        <button string="Record Deposit" type="object" name="action_record_deposit"/>
+                        <button string="Reload" type="object" name="action_reload_view" icon="fa-refresh"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box"/>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only" string="Booking Name"/>
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date_check_in"/>
+                                <field name="date_check_out"/>
+                                <field name="is_booking"/>
+                                <field name="deposit"/>
+                            </group>
+                            <group/>
+                        </group>
+                        <notebook/>
+                        <group name="note_group" col="6" class="mt-2 mt-md-0">
+                            <group colspan="4"/>
+                            <group class="oe_subtotal_footer oe_right" colspan="2" name="sale_total"/>
+                            <div class="clearfix"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View (DIPERBAIKI) -->
+        <record id="view_smk_booking_search" model="ir.ui.view">
+            <field name="name">smk.booking_search</field>
+            <field name="model">smk.booking</field>
+            <field name="arch" type="xml">
+                <search string="Booking">
+                    <!-- Cukup sebut field yang bisa dicari — tanpa select="True" -->
+                    <field name="name"/>
+                    <field name="date_check_in"/>
+                    <field name="date_check_out"/>
+                    <field name="is_booking"/>
+                    <field name="deposit"/>
+
+                    <!-- Group By section HARUS berisi filter -->
+                    <group string="Group By">
+                        <filter name="group_by_name" string="Booking Name" context="{'group_by': 'name'}"/>
+                        <filter name="group_by_check_in" string="Check-in Date" context="{'group_by': 'date_check_in'}"/>
+                        <filter name="group_by_check_out" string="Check-out Date" context="{'group_by': 'date_check_out'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Kanban View -->
+        <record id="view_smk_booking_kanban" model="ir.ui.view">
+            <field name="name">smk.booking_kanban</field>
+            <field name="model">smk.booking</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="date_check_out"/>
+                    <templates>
+                        <t t-name="card">
+                            <main class="p-2">
+                                <h4>
+                                    <a type="open"><field name="name"/></a>
+                                </h4>
+                                <div class="text-muted">
+                                    Check-out: <field name="date_check_out"/>
+                                </div>
+                            </main>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Calendar View -->
+        <record id="view_smk_booking_cal" model="ir.ui.view">
+            <field name="name">smk.booking_cal</field>
+            <field name="model">smk.booking</field>
+            <field name="arch" type="xml">
+                <calendar string="Booking" date_start="date_check_in" date_stop="date_check_out" color="name">
+                    <field name="name"/>
+                </calendar>
+            </field>
+        </record>
+
+        <!-- Action Window -->
+        <record id="action_booking" model="ir.actions.act_window">
+            <field name="name">Booking</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">smk.booking</field>
+            <field name="view_mode">list,form,kanban,calendar</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add a new Booking
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_booking" name="Booking" parent="hotel_mgmt_menu_1" action="action_booking" sequence="1"/>
+    </data>
+</odoo>

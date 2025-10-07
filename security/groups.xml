@@ -1,0 +1,17 @@
+<odoo>
+	<data>
+		<record model="ir.module.category" id="module_category_addon_name">
+			<field name="name">Addon Name</field>
+			<field name="description">Addon Name Groups</field>
+			<field name="sequence">10</field>
+		</record>
+		<record id="group_addon_name_user" model="res.groups">
+			<field name="name">User</field>
+			<field name="category_id" ref="module_category_addon_name"/>
+		</record>
+		<record id="group_addon_name_manager" model="res.groups">
+			<field name="name">Manager</field>
+			<field name="category_id" ref="module_category_addon_name"/>
+		</record>
+	</data>
+</odoo>

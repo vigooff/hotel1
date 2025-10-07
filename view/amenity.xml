@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- tree view -->
+        <record id="view_smk_amenity_tree" model="ir.ui.view">
+            <field name="name">smk.amenity_tree</field>
+            <field name="model">smk.amenity</field>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <list string="Amenity">
+                    <field name="is_amenty" /> <!-- 100-->
+                    <field name="amenity_type_id" /> <!-- 100-->
+                </list>
+            </field>
+        </record>
+        <!-- pivot view -->
+        <record id="view_smk_amenity_pivot" model="ir.ui.view">
+            <field name="name">smk.amenity_pivot</field>
+            <field name="model">smk.amenity</field>
+            <field name="type">pivot</field>
+            <field name="arch" type="xml">
+                <pivot string="Amenity">
+                    <field name="amenity_type_id" type="row"/>
+                </pivot>
+            </field>
+        </record>
+        <!-- form view -->
+        <record id="view_smk_amenity_form" model="ir.ui.view">
+            <field name="name">smk.amenity_form</field>
+            <field name="model">smk.amenity</field>
+            <field name="type">form</field>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <form string="Amenity">
+                    <header>
+                        <button string="Reload" type="object" name="action_reload_view" icon="fa-refresh"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <!--button type="object" name="action_view_detail" class="oe_stat_button" icon="fa-pencil-square-o"-->
+                                <!--field name="detail_count" widget="statinfo" string="Detail(s)"/-->
+                                <!--field name="detail_ids" invisible="1"/-->
+                            <!--/button-->
+                        </div>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only" string="Amenity Name"/>
+                            <h1><field name="name" /></h1>
+                        </div>
+                        <group>
+                            <group> <!-- left -->
+                                <field name="is_amenty"  />
+                            </group>
+                            <group> <!-- right -->
+                                <field name="amenity_type_id"  />
+                            </group>
+                        </group>
+                        <notebook>
+                        </notebook>
+                        <group name="note_group" col="6" class="mt-2 mt-md-0">
+                            <group colspan="4">
+                            </group>
+                            <group class="oe_subtotal_footer oe_right" colspan="2" name="sale_total">
+                            </group>
+                            <div class="clearfix"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- search -->
+        <record id="view_smk_amenity_search" model="ir.ui.view">
+            <field name="name">smk.amenity_search</field>
+            <field name="model">smk.amenity</field>
+            <field name="arch" type="xml">
+                <search string="Amenity">
+
+                    <filter string="Is Amenty" name="filter_by_is_amenty" domain="[('is_amenty','=','')]" />
+                    <field name="is_amenty" select="True"/>
+                    <field name="amenity_type_id" select="True"/>
+                    <group string="Group By..">
+                        <filter string="Amenity Type" domain="[]" name="group_by_amenity_type_id" context="{'group_by':'amenity_type_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <!-- kanban , to show image, please add image, image_512, image_1920, or image_small in the model -->
+        <record id="view_smk_amenity_kanban" model="ir.ui.view" >
+            <field name="name">smk.amenity_kanban</field>
+            <field name="model">smk.amenity</field>
+            <field name="arch" type="xml">
+                <kanban version="7.0">
+                    <field name="id" />
+                    <templates>
+                        <t t-name="card" class="flex-row">
+                            <main class="p-2">
+                                <h4>
+                                    <a type="open"><field name="name"/></a>
+                                </h4>
+                            </main>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        <!-- graph -->
+        <record id="view_smk_amenity_graph" model="ir.ui.view">
+            <field name="name">smk.amenity_graph</field>
+            <field name="model">smk.amenity</field>
+            <field name="arch" type="xml">
+                <graph string="Amenity" type="bar">
+                    <field name="amenity_type_id"/>
+                </graph>
+            </field>
+        </record>
+        <!-- action window -->
+        <record id="action_amenity" model="ir.actions.act_window">
+            <field name="name">Amenity</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">smk.amenity</field>
+            <field name="view_mode">list,form,kanban,pivot,graph</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                Click to add a new Amenity
+                </p><p>
+
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_amenity" name="Amenity" parent="hotel_mgmt_menu_2" action="action_amenity" sequence="40"/>
+    </data>
+</odoo>
